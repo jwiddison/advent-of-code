@@ -3,8 +3,16 @@ defmodule AdventOfCode.Helpers do
   Helper for reading the input files
   """
 
-  @spec get_input_as_list(keyword) :: list(String.t())
-  def get_input_as_list(year: year, day: day) do
+  @spec get_input_as_list_of_integers(year :: String.t(), day :: integer) :: list(integer())
+  def get_input_as_list_of_integers(year, day) do
+    day
+    |> read_file(year)
+    |> String.split("\n", trim: true)
+    |> Enum.map(&unsafe_string_to_integer/1)
+  end
+
+  @spec get_input_as_list_of_strings(year :: String.t(), day :: integer) :: list(String.t())
+  def get_input_as_list_of_strings(year, day) do
     day
     |> read_file(year)
     |> String.split("\n", trim: true)

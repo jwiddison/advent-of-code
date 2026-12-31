@@ -5,7 +5,7 @@ defmodule AdventOfCode.Y23.Day4 do
   alias AdventOfCode.Helpers
   alias String.Break
 
-  @input Helpers.get_input_as_list(year: "Y23", day: 4)
+  @input Helpers.get_input_as_list_of_strings("Y23", 4)
 
   @doc """
   Examples:

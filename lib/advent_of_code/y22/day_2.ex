@@ -66,31 +66,31 @@ defmodule AdventOfCode.Y22.Day2 do
 
   # When the 2nd letter is the player
   @spec part_1(list(String.t())) :: integer
-  defp part_1([@opponent_rock, @player_paper]), do: Map.get(@outcomes, :win) + Map.get(@points, :paper)
-  defp part_1([@opponent_rock, @player_rock]), do: Map.get(@outcomes, :draw) + Map.get(@points, :rock)
-  defp part_1([@opponent_rock, @player_scissors]), do: Map.get(@outcomes, :lose) + Map.get(@points, :scissors)
+  defp part_1([@opponent_rock, @player_paper]), do: Map.get(@outcomes, :win, 0) + Map.get(@points, :paper, 0)
+  defp part_1([@opponent_rock, @player_rock]), do: Map.get(@outcomes, :draw, 0) + Map.get(@points, :rock, 0)
+  defp part_1([@opponent_rock, @player_scissors]), do: Map.get(@outcomes, :lose, 0) + Map.get(@points, :scissors, 0)
 
-  defp part_1([@opponent_paper, @player_paper]), do: Map.get(@outcomes, :draw) + Map.get(@points, :paper)
-  defp part_1([@opponent_paper, @player_rock]), do: Map.get(@outcomes, :lose) + Map.get(@points, :rock)
-  defp part_1([@opponent_paper, @player_scissors]), do: Map.get(@outcomes, :win) + Map.get(@points, :scissors)
+  defp part_1([@opponent_paper, @player_paper]), do: Map.get(@outcomes, :draw, 0) + Map.get(@points, :paper, 0)
+  defp part_1([@opponent_paper, @player_rock]), do: Map.get(@outcomes, :lose, 0) + Map.get(@points, :rock, 0)
+  defp part_1([@opponent_paper, @player_scissors]), do: Map.get(@outcomes, :win, 0) + Map.get(@points, :scissors, 0)
 
-  defp part_1([@opponent_scissors, @player_paper]), do: Map.get(@outcomes, :lose) + Map.get(@points, :paper)
-  defp part_1([@opponent_scissors, @player_rock]), do: Map.get(@outcomes, :win) + Map.get(@points, :rock)
-  defp part_1([@opponent_scissors, @player_scissors]), do: Map.get(@outcomes, :draw) + Map.get(@points, :scissors)
+  defp part_1([@opponent_scissors, @player_paper]), do: Map.get(@outcomes, :lose, 0) + Map.get(@points, :paper, 0)
+  defp part_1([@opponent_scissors, @player_rock]), do: Map.get(@outcomes, :win, 0) + Map.get(@points, :rock, 0)
+  defp part_1([@opponent_scissors, @player_scissors]), do: Map.get(@outcomes, :draw, 0) + Map.get(@points, :scissors, 0)
 
   # When the second letter is the outcome
   @spec part_2(list(String.t())) :: integer
-  defp part_2([@opponent_rock, @need_to_draw]), do: Map.get(@outcomes, :draw) + Map.get(@points, :rock)
-  defp part_2([@opponent_rock, @need_to_lose]), do: Map.get(@outcomes, :lose) + Map.get(@points, :scissors)
-  defp part_2([@opponent_rock, @need_to_win]), do: Map.get(@outcomes, :win) + Map.get(@points, :paper)
+  defp part_2([@opponent_rock, @need_to_draw]), do: Map.get(@outcomes, :draw, 0) + Map.get(@points, :rock, 0)
+  defp part_2([@opponent_rock, @need_to_lose]), do: Map.get(@outcomes, :lose, 0) + Map.get(@points, :scissors, 0)
+  defp part_2([@opponent_rock, @need_to_win]), do: Map.get(@outcomes, :win, 0) + Map.get(@points, :paper, 0)
 
-  defp part_2([@opponent_paper, @need_to_draw]), do: Map.get(@outcomes, :draw) + Map.get(@points, :paper)
-  defp part_2([@opponent_paper, @need_to_lose]), do: Map.get(@outcomes, :lose) + Map.get(@points, :rock)
-  defp part_2([@opponent_paper, @need_to_win]), do: Map.get(@outcomes, :win) + Map.get(@points, :scissors)
+  defp part_2([@opponent_paper, @need_to_draw]), do: Map.get(@outcomes, :draw, 0) + Map.get(@points, :paper, 0)
+  defp part_2([@opponent_paper, @need_to_lose]), do: Map.get(@outcomes, :lose, 0) + Map.get(@points, :rock, 0)
+  defp part_2([@opponent_paper, @need_to_win]), do: Map.get(@outcomes, :win, 0) + Map.get(@points, :scissors, 0)
 
-  defp part_2([@opponent_scissors, @need_to_draw]), do: Map.get(@outcomes, :draw) + Map.get(@points, :scissors)
-  defp part_2([@opponent_scissors, @need_to_lose]), do: Map.get(@outcomes, :lose) + Map.get(@points, :paper)
-  defp part_2([@opponent_scissors, @need_to_win]), do: Map.get(@outcomes, :win) + Map.get(@points, :rock)
+  defp part_2([@opponent_scissors, @need_to_draw]), do: Map.get(@outcomes, :draw, 0) + Map.get(@points, :scissors, 0)
+  defp part_2([@opponent_scissors, @need_to_lose]), do: Map.get(@outcomes, :lose, 0) + Map.get(@points, :paper, 0)
+  defp part_2([@opponent_scissors, @need_to_win]), do: Map.get(@outcomes, :win, 0) + Map.get(@points, :rock, 0)
 
   @spec get_list_of_matches() :: list(String.t())
   defp get_list_of_matches() do
