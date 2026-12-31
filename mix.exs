@@ -1,4 +1,6 @@
 defmodule AdventOfCode.MixProject do
+  @moduledoc false
+
   use Mix.Project
 
   @spec application() :: keyword

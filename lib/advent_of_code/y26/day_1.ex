@@ -33,13 +33,13 @@ defmodule AdventOfCode.Y26.Day1 do
   def part_2() do
     get_input()
     |> Enum.frequencies()
-    |> Enum.sort_by(fn {_key, val} -> val end, :asc)
+    |> Enum.sort_by(fn {_key, val} -> val end)
     |> multiply_top_three()
   end
 
-  ################################################################################ 
+  ################################################################################
   # PRIVATE
-  ################################################################################ 
+  ################################################################################
 
   @spec get_input() :: list(integer)
   defp get_input(), do: Helpers.get_input_as_list_of_integers(@year, @day)
